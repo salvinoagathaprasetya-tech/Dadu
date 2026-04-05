@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dadu Rahasia - Hanya Saya yang Bisa Kendalikan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f0f0f0;
+        }
+        .dice {
+            font-size: 150px;
+            background: white;
+            display: inline-block;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        .dice:active {
+            transform: scale(0.95);
+        }
+        .info {
+            margin-top: 30px;
+            font-size: 18px;
+            background: #e0e0e0;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+        .secret-note {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #555;
+            background: #fff9c4;
+            padding: 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎲 Dadu Kendali Pribadi 🎲</h1>
+<div class="dice" id="dice">⚀</div>
+
+<div class="info">
+    <strong>Hasil terakhir:</strong> <span id="resultValue">1</span>
+</div>
+
+<div class="secret-note">
+    🔐 *Rahasia (hanya untuk pemilik):* Tekan tombol angka <strong>1 2 3 4 5 6</strong> di keyboard untuk langsung mengatur dadu.<br>
+    Orang lain yang klik dadu hanya dapat hasil acak biasa.
+</div>
+
+<button id="resetBtn">🎲 Kocok biasa (acak)</button>
+
+<script>
+    // Peta simbol dadu (Unicode)
+    const diceSymbols = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    
+    const diceElement = document.getElementById('dice');
+    const resultSpan = document.getElementById('resultValue');
+
+    // Fungsi mengubah angka dadu (1-6)
+    function setDiceValue(number) {
+        if (number < 1 || number > 6) return;
+        diceElement.textContent = diceSymbols[number - 1];
+        resultSpan.textContent = number;
+    }
+
+    // Fungsi acak normal (untuk klik biasa)
+    function rollRandom() {
+        const randomNum = Math.floor(Math.random() * 6) + 1;
+        setDiceValue(randomNum);
+        return randomNum;
+    }
+
+    // Event: klik dadu (acak normal untuk siapa pun)
+    diceElement.addEventListener('click', () => {
+        rollRandom();
+    });
+
+    // Event: tombol reset juga acak
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        rollRandom();
+    });
+
+    // === INI KENDALI RAHASIA ANDA ===
+    // Hanya Anda yang tahu bahwa menekan angka 1-6 di keyboard akan mengatur dadu.
+    window.addEventListener('keydown', (event) => {
+        const key = event.key;
+        // Cek apakah tombol yang ditekan adalah angka 1 sampai 6
+        if (key >= '1' && key <= '6') {
+            event.preventDefault(); // Mencegah perilaku default (misal scroll)
+            const angka = parseInt(key, 10);
+            setDiceValue(angka);
+            // Opsional: efek kecil di konsol (hanya Anda lihat jika buka DevTools)
+            console.log(`🔑 Kendali pribadi digunakan: dadu diatur ke ${angka}`);
+        }
+    });
+</script>
+
+<p style="margin-top:40px; font-size:12px; color:gray;">
+    Catatan: Orang lain bisa saja tahu trik ini jika mereka membaca kode sumber halaman.<br>
+    Untuk keamanan lebih tinggi, kendali bisa dipindahkan ke kombinasi tombol rahasia (misal Ctrl+Shift+Angka).
+</p>
+</body>
+</html>
